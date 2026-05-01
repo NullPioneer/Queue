@@ -8,7 +8,7 @@ int cq[size];
 void enqueue(int len, int item) {
     if (front==size-1) {
         printf("Queue is full\n");
-    } else if (front == -1&&rear==-1) 
+    } else if (front ==-1&&rear==-1) 
 {  
             front = 0;
             rear=0;
@@ -19,8 +19,20 @@ else
         rear++;
         cq[rear] = item;
     }
-}
+  for (int i=front;i<=rear;i++)
+{
+for(int j=front;j<=rear;j++)
 
+{
+
+if (cq [j+1]>cq[j])
+{
+int temp=cq [j+1];
+cq[j+1]=cq[j];
+cq[j]=temp;
+}
+}
+}
 int dequeue(int len) {
     if (front == -1&&rear==-1){
         return -1;
